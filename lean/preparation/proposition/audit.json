@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The length n = 1 and exponent k = 3 are included. The empty prefix and exponents one and two fall outside the conjecture.",
+      "clause": "domain",
+      "conclusion": "For each pair that satisfies the bounds, the target asserts an equivalence between integrality of the rational quotient and the two listed lengths.",
+      "definitions": "The prefix length counts Fibonacci terms starting at F₁. Since both integers have positive lower bounds, they have unique representatives in Lean natural numbers.",
+      "dependencies": "The implications use the ordinary natural-number order supplied by Mathlib. No premise asserts the classification being reviewed.",
+      "hypotheses": "Lean makes the implicit nonempty prefix condition explicit with 1 ≤ n and retains the stated lower bound 3 ≤ k.",
+      "nonvacuity": "The bounds are simultaneously satisfiable at n = 1 and k = 3, and they also permit all larger choices independently.",
+      "quantifiers": "The conjecture ranges over every positive integer prefix length n and every integer exponent k at least three. Lean binds both variables universally.",
+      "scope_and_credit": "Mandal and Mohan state the exponent range in Conjecture 1.19 on page 5. Theorem 1.18 separately treats exponents one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the sum consists of the F₁ term alone. At n = 2 it contains both F₁ and F₂, each contributing one.",
+      "clause": "fibonacci-quotient",
+      "conclusion": "The rational expression on the left side of the equality with q is the quotient nᵏ/Sₙ,ₖ displayed in the source.",
+      "definitions": "Nat.fib uses F₀ = 0, F₁ = 1 and the Fibonacci recurrence. The numerator is nᵏ and the denominator sums 1/Fᵢᵏ in ℚ over Finset.Icc 1 n.",
+      "dependencies": "Mathlib provides Nat.fib, Finset.Icc, finite sums and rational arithmetic. Casting Nat.fib i to ℚ before taking the power places the reciprocal in ℚ.",
+      "hypotheses": "The length bound ensures the interval contains 1. Each index in the interval is positive, so its Fibonacci term is positive.",
+      "nonvacuity": "Every denominator summand is positive, including the F₁ term. Consequently the finite sum is positive and division is defined in the ordinary rational sense.",
+      "quantifiers": "For every admissible n and k, the same finite sum runs once over each index from 1 through n inclusive.",
+      "scope_and_credit": "The recurrence is on page 1 of Mandal and Mohan. Their equation (14) on page 25 defines the reciprocal sum, and page 26 expressly uses nᵏ divided by that sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the witness equals 1. At n = 2 the sum is 2 and the witness equals 2^(k−1). Both are positive for every permitted exponent.",
+      "clause": "positive-integrality",
+      "conclusion": "A natural witness must be positive because it equals the positive quotient. Conversely every positive integer value of the quotient has such a natural witness.",
+      "definitions": "The right hand side (q : ℚ) represents q as a rational number. An equality with this cast expresses that the quotient is a natural number.",
+      "dependencies": "The equality uses the canonical coercion from ℕ to ℚ and rational division. Positivity excludes zero without another hypothesis.",
+      "hypotheses": "The positive prefix length makes nᵏ positive. Every summand is positive under the interval constraint, which makes the denominator positive.",
+      "nonvacuity": "A witness q = 0 would equate a positive rational with zero. Positivity follows from the explicit length bound and the Fibonacci indices.",
+      "quantifiers": "For each universally quantified admissible pair n, k, Lean tests whether there exists a natural number q with the displayed equality in ℚ.",
+      "scope_and_credit": "Page 7 of Mandal and Mohan defines ℕ as the positive integers. The Lean witness expresses the same property for the quotient of Conjecture 1.19.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths one and two furnish the two admissible cases. Every n ≥ 3 is subject to exclusion for each k ≥ 3, including n = 3.",
+      "clause": "classification",
+      "conclusion": "The forward implication restricts any integral quotient to n = 1 or n = 2. The reverse implication requires an integral quotient at both lengths.",
+      "definitions": "The left side is the positive rational quotient admitting a natural witness. The right side is the disjunction of the two exact prefix lengths.",
+      "dependencies": "The frozen target depends only on Mathlib definitions. The separately pinned TrureTuring result has this same equivalence after unfolding claim and quotient.",
+      "hypotheses": "The equivalence applies with the two displayed bounds alone and makes no restriction on the parity of n or k.",
+      "nonvacuity": "Lengths one and two realize the right hand side, and lengths n ≥ 3 form an admissible domain for the exclusion direction.",
+      "quantifiers": "For every n ≥ 1 and k ≥ 3 the target requires both implications in the equivalence, with the integer witness scoped inside that pair.",
+      "scope_and_credit": "The equivalence is Conjecture 1.19 of Sagar Mandal and Mohan. The paper leaves k ≥ 3 as a conjecture, and the fixed TrureTuring result supplies the full proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c8173f6a7b4a03f604ecf6791bf828767fdc8c78f0626ba85390d52f9ca356ca",
+  "repository": "lean4human/L4H-20261209-125354-293E-MandalMohanFibonacciPowerMeans",
+  "reviewer_operation": "site-review-8RtNhmryWnaawjka7btQoN0I3vHsD09RZJPKrl93oGs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers every nonempty Fibonacci prefix and every exponent at least three, using precisely the reciprocal-power sum from equation (14) as the denominator of nᵏ. Both directions of the classification match Conjecture 1.19 on page 5. The positive-natural convention on page 7 is preserved because the quotient is positive, so any natural witness is positive. Theorem 1.18 concerns lower exponents. TrureTuring supplies the proof of the full conjecture.",
+  "source_digest": "b7d912adefed5a8d0994978b51bd3d119ccb1c7eeae7706f1f74351c9083d59e",
+  "target_id": "proposition"
+}

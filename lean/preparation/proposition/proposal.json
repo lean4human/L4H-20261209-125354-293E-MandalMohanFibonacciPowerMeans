@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,k$ be integers with $n\\ge 1$ and $k\\ge 3$. Is it true for every such pair that",
+      "id": "domain",
+      "lean_fragment": "∀ n k : ℕ, 1 ≤ n → 3 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci sequence is defined by $F_0=0$, $F_1=1$ and $F_{i+2}=F_{i+1}+F_i$ for $i\\ge 0$. The sum includes exactly $F_1,\\ldots,F_n$. All powers have natural exponents, and all divisions in the quotient are in $\\mathbb{Q}$.",
+      "id": "fibonacci-quotient",
+      "lean_fragment": "(n : ℚ) ^ k / (∑ i ∈ Finset.Icc 1 n, 1 / (Nat.fib i : ℚ) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{n^k}{\\displaystyle\\sum_{i=1}^{n}\\frac{1}{F_i^k}}\\in\\mathbb{N}_{>0}",
+      "id": "positive-integrality",
+      "lean_fragment": "∃ q : ℕ,\n      (n : ℚ) ^ k / (∑ i ∈ Finset.Icc 1 n, 1 / (Nat.fib i : ℚ) ^ k) = (q : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{n^k}{\\displaystyle\\sum_{i=1}^{n}\\frac{1}{F_i^k}}\\in\\mathbb{N}_{>0}\\quad\\Longleftrightarrow\\quad n=1\\ \\text{or}\\ n=2.",
+      "id": "classification",
+      "lean_fragment": "↔\n      n = 1 ∨ n = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9cef63af48994da9cfff26f4388073ed94a7c43e",
+  "reading": {
+    "en": {
+      "contribution": "The fixed TrureTuring result proves both directions of Conjecture 1.19. For every n ≥ 1 and k ≥ 3, nᵏ divided by the sum of the reciprocal k-th powers of F₁ through Fₙ is a positive integer exactly when n is 1 or 2. Unfolding claim and quotient gives the frozen Lean proposition.",
+      "credit": "Sagar Mandal and Mohan posed Conjecture 1.19 in Integral Means of Fibonacci Numbers: Divisibility, Density, and Arithmetic Structure (arXiv:2611.32519v1, §1, p. 5) and classified k = 1 and k = 2 in Theorem 1.18. TrureTuring proved Conjecture 1.19 in D5.S3.Arith.Recurrence.MandalMohanFibonacciPowerMean.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+      "motivation": "The case of exponent two has a third integral length, n = 3. The conjecture asks whether only the two prefixes consisting entirely of ones give integral quotients at every higher exponent.",
+      "statement": "Let $n,k$ be integers with $n\\ge 1$ and $k\\ge 3$. Is it true for every such pair that\n$$\n\\frac{n^k}{\\displaystyle\\sum_{i=1}^{n}\\frac{1}{F_i^k}}\\in\\mathbb{N}_{>0}\\quad\\Longleftrightarrow\\quad n=1\\ \\text{or}\\ n=2.\n$$",
+      "title": "Mandal–Mohan’s Fibonacci Power Means Conjecture (Conjecture 1.19)"
+    },
+    "zh": {
+      "contribution": "TrureTuring 的固定版本证明了猜想 1.19 的两个方向。对每个 n ≥ 1、k ≥ 3，以 nᵏ 为分子、以 F₁ 至 Fₙ 的倒数 k 次幂之和为分母，所得商为正整数当且仅当 n = 1 或 n = 2。展开 claim 与 quotient 后即得冻结的 Lean 命题。",
+      "credit": "Sagar Mandal 与 Mohan 在《Integral Means of Fibonacci Numbers: Divisibility, Density, and Arithmetic Structure》（arXiv:2611.32519v1，第 1 节第 5 页）提出猜想 1.19，并在定理 1.18 中分类了 k = 1 和 k = 2 的情形。TrureTuring 在固定修订 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 的 D5.S3.Arith.Recurrence.MandalMohanFibonacciPowerMean.result 中证明了完整猜想。",
+      "motivation": "指数为二时，长度为三的前缀也给出整数商。该猜想询问，对每个更高的指数，是否只有全部项均为一的两个前缀能给出整数商。",
+      "statement": "设 $n,k$ 为整数，且 $n\\ge 1$、$k\\ge 3$。是否对每一组这样的 $n,k$ 都有\n$$\n\\frac{n^k}{\\displaystyle\\sum_{i=1}^{n}\\frac{1}{F_i^k}}\\in\\mathbb{N}_{>0}\\quad\\Longleftrightarrow\\quad n\\in\\{1,2\\}.\n$$",
+      "title": "Mandal–Mohan 的斐波那契幂均值猜想（猜想 1.19）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-125354-293E-MandalMohanFibonacciPowerMeans",
+  "review_scope": {
+    "boundary_cases": "The lower bounds n = 1 and k = 3 are included. Since F₁ = F₂ = 1, the quotients for n = 1 and n = 2 are 1 and 2^(k−1). The exclusion direction begins at n = 3 for every admissible exponent. The empty prefix and exponents below 3 lie outside this range.",
+    "correspondence": {
+      "conclusion": "An equality of the rational quotient to the cast of a natural q holds exactly when n = 1 or n = 2. The quotient is positive on the stated domain, making any such q positive and giving the source’s positive integrality condition.",
+      "correspondence": "The domain clause maps the prefix and exponent bounds to the two Lean hypotheses. The Fibonacci quotient clause maps the reciprocal-power sum to the inclusive rational sum and retains nᵏ as the numerator. The positive integrality clause maps membership in the positive integers to a natural witness whose positivity follows from that quotient. The classification clause maps both implications to the biconditional with n = 1 ∨ n = 2.",
+      "definitions": "Nat.fib uses the recurrence and initial values F₀ = 0 and F₁ = 1 on p. 1. Finset.Icc 1 n indexes every term from F₁ through Fₙ. The rational denominator is Sₙ,ₖ from equation (14) on p. 25, and p. 26 uses nᵏ/Sₙ,ₖ. Page 7 defines the paper’s natural numbers as positive integers.",
+      "hypotheses": "Lean quantifies n and k universally as natural numbers with 1 ≤ n and 3 ≤ k. The first bound makes the nonempty prefix explicit, and the second is the exponent bound of Conjecture 1.19.",
+      "reviewer": "site-review-8RtNhmryWnaawjka7btQoN0I3vHsD09RZJPKrl93oGs",
+      "scope": "The frozen target covers the full range n ≥ 1 and k ≥ 3 of Conjecture 1.19, with both implications and all parities. Theorem 1.18 supplies the paper’s separate classifications for k = 1 and k = 2.",
+      "source_statement": "Conjecture 1.19 in §1, p. 5 of arXiv:2611.32519v1 states that for k ≥ 3 the quotient nᵏ/(1/F₁ᵏ + ··· + 1/Fₙᵏ) is a positive integer if and only if n = 1 or n = 2."
+    },
+    "dependencies": "The frozen proposition uses Mathlib for natural order, Nat.fib, Finset.Icc, finite sums, rational arithmetic and coercions. The solution imports the fixed TrureTuring result D5.S3.Arith.Recurrence.MandalMohanFibonacciPowerMean.result and unfolds claim and quotient to match the target.",
+    "domains": "The prefix length n and exponent k are integers with the stated positive lower bounds, represented in Lean by ℕ. Fibonacci indices run over the inclusive natural-number interval from 1 to n. The powers and divisions in the quotient are evaluated in ℚ, with natural exponents and a natural integrality witness cast to ℚ.",
+    "nonvacuity": "The pair n = 1 and k = 3 satisfies both bounds, and the admissible domain also includes n ≥ 3. For every admissible pair the sum contains the positive F₁ term and every summand is positive. The numerator and denominator are positive, so the quotient is defined in ℚ and a witness q = 0 is impossible.",
+    "preparer": "site-publication-9cef63af48994da9cfff26f4388073ed94a7c43e",
+    "reviewer": "site-review-8RtNhmryWnaawjka7btQoN0I3vHsD09RZJPKrl93oGs",
+    "source_sha256": "b7d912adefed5a8d0994978b51bd3d119ccb1c7eeae7706f1f74351c9083d59e",
+    "target_digest": "ed58911a41db3ade29d26d11c952776bf39d89599f7a88ace9c604893446ad55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sagar Mandal",
+      "Mohan"
+    ],
+    "locator": "§1, p. 5, Conjecture 1.19. The recurrence is on p. 1, the positive-natural convention is on p. 7, and the denominator is restated in §3, equation (14), pp. 25–26. 第 1 节，第 5 页，猜想 1.19。递推定义见第 1 页，正整数约定见第 7 页，分母见第 3 节第 25–26 页的式 (14)。",
+    "path": "README.md",
+    "prior_credit": "Mandal and Mohan posed Conjecture 1.19 and classified the cases k = 1 and k = 2 in Theorem 1.18. TrureTuring proves Conjecture 1.19 in full through the cited result.",
+    "revision": "9cef63af48994da9cfff26f4388073ed94a7c43e",
+    "sha256": "b7d912adefed5a8d0994978b51bd3d119ccb1c7eeae7706f1f74351c9083d59e"
+  },
+  "source_digest": "b7d912adefed5a8d0994978b51bd3d119ccb1c7eeae7706f1f74351c9083d59e",
+  "sources": {
+    "README.md": {
+      "sha256": "b7d912adefed5a8d0994978b51bd3d119ccb1c7eeae7706f1f74351c9083d59e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Mandal and Mohan, Conjecture 1.19 in arXiv:2611.32519v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ, 1 ≤ n → 3 ≤ k →\n    ((∃ q : ℕ,\n      (n : ℚ) ^ k / (∑ i ∈ Finset.Icc 1 n, 1 / (Nat.fib i : ℚ) ^ k) = (q : ℚ)) ↔\n      n = 1 ∨ n = 2)\n",
+    "state": "preparing",
+    "target_digest": "ed58911a41db3ade29d26d11c952776bf39d89599f7a88ace9c604893446ad55"
+  },
+  "target_id": "proposition"
+}
