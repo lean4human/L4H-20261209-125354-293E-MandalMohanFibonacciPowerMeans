@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-125354-293E-MandalMohanFibonacciPowerMeans",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n,k$ be integers with $n\\ge 1$ and $k\\ge 3$. Is it true for every such pair that\n$$\n\\frac{n^k}{\\displaystyle\\sum_{i=1}^{n}\\frac{1}{F_i^k}}\\in\\mathbb{N}_{>0}\\quad\\Longleftrightarrow\\quad n=1\\ \\text{or}\\ n=2.\n$$",
+          "title": "Mandal–Mohan’s Fibonacci Power Means Conjecture (Conjecture 1.19)",
+          "value": "The case of exponent two has a third integral length, n = 3. The conjecture asks whether only the two prefixes consisting entirely of ones give integral quotients at every higher exponent."
+        },
+        "zh": {
+          "statement": "设 $n,k$ 为整数，且 $n\\ge 1$、$k\\ge 3$。是否对每一组这样的 $n,k$ 都有\n$$\n\\frac{n^k}{\\displaystyle\\sum_{i=1}^{n}\\frac{1}{F_i^k}}\\in\\mathbb{N}_{>0}\\quad\\Longleftrightarrow\\quad n\\in\\{1,2\\}.\n$$",
+          "title": "Mandal–Mohan 的斐波那契幂均值猜想（猜想 1.19）",
+          "value": "指数为二时，长度为三的前缀也给出整数商。该猜想询问，对每个更高的指数，是否只有全部项均为一的两个前缀能给出整数商。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sagar Mandal",
+          "Mohan"
+        ],
+        "locator": "§1, p. 5, Conjecture 1.19. The recurrence is on p. 1, the positive-natural convention is on p. 7, and the denominator is restated in §3, equation (14), pp. 25–26. 第 1 节，第 5 页，猜想 1.19。递推定义见第 1 页，正整数约定见第 7 页，分母见第 3 节第 25–26 页的式 (14)。",
+        "path": "README.md",
+        "prior_credit": "Mandal and Mohan posed Conjecture 1.19 and classified the cases k = 1 and k = 2 in Theorem 1.18. TrureTuring proves Conjecture 1.19 in full through the cited result.",
+        "revision": "9cef63af48994da9cfff26f4388073ed94a7c43e",
+        "sha256": "b7d912adefed5a8d0994978b51bd3d119ccb1c7eeae7706f1f74351c9083d59e"
+      },
+      "state": "preparing",
+      "target_digest": "ed58911a41db3ade29d26d11c952776bf39d89599f7a88ace9c604893446ad55"
+    }
+  }
 }
