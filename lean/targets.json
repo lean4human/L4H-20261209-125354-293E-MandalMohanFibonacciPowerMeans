@@ -24,6 +24,30 @@
           "value": "指数为二时，长度为三的前缀也给出整数商。该猜想询问，对每个更高的指数，是否只有全部项均为一的两个前缀能给出整数商。"
         }
       },
+      "review": {
+        "boundary_cases": "The lower bounds n = 1 and k = 3 are included. Since F₁ = F₂ = 1, the quotients for n = 1 and n = 2 are 1 and 2^(k−1). The exclusion direction begins at n = 3 for every admissible exponent. The empty prefix and exponents below 3 lie outside this range.",
+        "correspondence": {
+          "conclusion": "An equality of the rational quotient to the cast of a natural q holds exactly when n = 1 or n = 2. The quotient is positive on the stated domain, making any such q positive and giving the source’s positive integrality condition.",
+          "correspondence": "The domain clause maps the prefix and exponent bounds to the two Lean hypotheses. The Fibonacci quotient clause maps the reciprocal-power sum to the inclusive rational sum and retains nᵏ as the numerator. The positive integrality clause maps membership in the positive integers to a natural witness whose positivity follows from that quotient. The classification clause maps both implications to the biconditional with n = 1 ∨ n = 2.",
+          "definitions": "Nat.fib uses the recurrence and initial values F₀ = 0 and F₁ = 1 on p. 1. Finset.Icc 1 n indexes every term from F₁ through Fₙ. The rational denominator is Sₙ,ₖ from equation (14) on p. 25, and p. 26 uses nᵏ/Sₙ,ₖ. Page 7 defines the paper’s natural numbers as positive integers.",
+          "hypotheses": "Lean quantifies n and k universally as natural numbers with 1 ≤ n and 3 ≤ k. The first bound makes the nonempty prefix explicit, and the second is the exponent bound of Conjecture 1.19.",
+          "reviewer": "site-review-8RtNhmryWnaawjka7btQoN0I3vHsD09RZJPKrl93oGs",
+          "scope": "The frozen target covers the full range n ≥ 1 and k ≥ 3 of Conjecture 1.19, with both implications and all parities. Theorem 1.18 supplies the paper’s separate classifications for k = 1 and k = 2.",
+          "source_statement": "Conjecture 1.19 in §1, p. 5 of arXiv:2611.32519v1 states that for k ≥ 3 the quotient nᵏ/(1/F₁ᵏ + ··· + 1/Fₙᵏ) is a positive integer if and only if n = 1 or n = 2."
+        },
+        "dependencies": "The frozen proposition uses Mathlib for natural order, Nat.fib, Finset.Icc, finite sums, rational arithmetic and coercions. The solution imports the fixed TrureTuring result D5.S3.Arith.Recurrence.MandalMohanFibonacciPowerMean.result and unfolds claim and quotient to match the target.",
+        "domains": "The prefix length n and exponent k are integers with the stated positive lower bounds, represented in Lean by ℕ. Fibonacci indices run over the inclusive natural-number interval from 1 to n. The powers and divisions in the quotient are evaluated in ℚ, with natural exponents and a natural integrality witness cast to ℚ.",
+        "evidence": {
+          "audit_sha256": "ede1e521a497a5e3a12e8ec6d2296c8c86c4afcea3e6385b4ca132f9b4235040",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c8173f6a7b4a03f604ecf6791bf828767fdc8c78f0626ba85390d52f9ca356ca"
+        },
+        "nonvacuity": "The pair n = 1 and k = 3 satisfies both bounds, and the admissible domain also includes n ≥ 3. For every admissible pair the sum contains the positive F₁ term and every summand is positive. The numerator and denominator are positive, so the quotient is defined in ℚ and a witness q = 0 is impossible.",
+        "preparer": "site-publication-9cef63af48994da9cfff26f4388073ed94a7c43e",
+        "reviewer": "site-review-8RtNhmryWnaawjka7btQoN0I3vHsD09RZJPKrl93oGs",
+        "source_sha256": "b7d912adefed5a8d0994978b51bd3d119ccb1c7eeae7706f1f74351c9083d59e",
+        "target_digest": "ed58911a41db3ade29d26d11c952776bf39d89599f7a88ace9c604893446ad55"
+      },
       "source": {
         "authors": [
           "Sagar Mandal",
@@ -35,7 +59,7 @@
         "revision": "9cef63af48994da9cfff26f4388073ed94a7c43e",
         "sha256": "b7d912adefed5a8d0994978b51bd3d119ccb1c7eeae7706f1f74351c9083d59e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ed58911a41db3ade29d26d11c952776bf39d89599f7a88ace9c604893446ad55"
     }
   }
